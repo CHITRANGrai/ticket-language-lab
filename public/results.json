@@ -1,0 +1,113 @@
+{
+  "train_rows": 32,
+  "test_rows": 20,
+  "labels": [
+    "access",
+    "billing",
+    "outage",
+    "how_to"
+  ],
+  "train_counts": {
+    "access": 8,
+    "billing": 8,
+    "outage": 8,
+    "how_to": 8
+  },
+  "baseline": {
+    "name": "Always predict access",
+    "accuracy": 0.25,
+    "precision": 0.062,
+    "recall": 0.25,
+    "f1": 0.1
+  },
+  "model": {
+    "name": "TF-IDF + logistic regression",
+    "accuracy": 0.8,
+    "precision": 0.817,
+    "recall": 0.8,
+    "f1": 0.804
+  },
+  "confusion": [
+    [
+      4,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      4,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      4,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      4
+    ]
+  ],
+  "top_terms": {
+    "access": [
+      "password",
+      "reset",
+      "the reset",
+      "the password",
+      "in",
+      "login"
+    ],
+    "billing": [
+      "invoice",
+      "the invoice",
+      "payment",
+      "the same",
+      "same",
+      "on the"
+    ],
+    "how_to": [
+      "do",
+      "how",
+      "how do",
+      "to",
+      "where do",
+      "where"
+    ],
+    "outage": [
+      "out",
+      "and",
+      "returns",
+      "delivery returns",
+      "500",
+      "stopped and"
+    ]
+  },
+  "misses": [
+    {
+      "text": "I am shut out of the workspace after too many bad tries.",
+      "expected": "access",
+      "predicted": "billing"
+    },
+    {
+      "text": "Take the duplicate fee off the March bill.",
+      "expected": "billing",
+      "predicted": "how_to"
+    },
+    {
+      "text": "The app is unavailable for our whole team this morning.",
+      "expected": "outage",
+      "predicted": "access"
+    },
+    {
+      "text": "Show me the steps to give a person read-only access.",
+      "expected": "how_to",
+      "predicted": "billing"
+    }
+  ],
+  "cleaning": "Lower case, drop punctuation, collapse spaces. The vectorizer is fit on the train split only."
+}
