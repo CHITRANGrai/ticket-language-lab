@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 
 type Scores = { name: string; accuracy: number; precision: number; recall: number; f1: number }
 type Miss = { text: string; expected: string; predicted: string }
+type FineTune = Scores & { train_loss: number; epochs: number; misses: Miss[] }
 type Results = {
   train_rows: number
   test_rows: number
@@ -18,12 +19,17 @@ const pretty = (value: string) => value.replaceAll('_', ' ')
 
 export default function App() {
   const [data, setData] = useState<Results | null>(null)
+  const [fineTune, setFineTune] = useState<FineTune | null>(null)
 
   useEffect(() => {
     fetch('/results.json')
       .then((response) => response.json())
       .then((payload: Results) => setData(payload))
       .catch(() => setData(null))
+    fetch('/finetune.json')
+      .then((response) => response.json())
+      .then((payload: FineTune) => setFineTune(payload))
+      .catch(() => setFineTune(null))
   }, [])
 
   if (!data) return <p className="lead">Loading the evaluation...</p>
@@ -49,7 +55,7 @@ export default function App() {
             </tr>
           </thead>
           <tbody>
-            {[data.baseline, data.model].map((row) => (
+            {[data.baseline, data.model, ...(fineTune ? [fineTune] : [])].map((row) => (
               <tr key={row.name}>
                 <td>{row.name}</td>
                 <td>{row.accuracy.toFixed(3)}</td>
@@ -60,6 +66,11 @@ export default function App() {
             ))}
           </tbody>
         </table>
+        {fineTune && (
+          <p className="muted">
+            The third row starts from pretrained {fineTune.name.replace('Fine-tuned ', '')} weights and trains for {fineTune.epochs} epochs on this CPU. Ending train loss {fineTune.train_loss}.
+          </p>
+        )}
         <h2>Confusion matrix</h2>
         <p className="muted">Rows are the true intent. Columns are the prediction, in the order {data.labels.map(pretty).join(', ')}.</p>
         <table>
