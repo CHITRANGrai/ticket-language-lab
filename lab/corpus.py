@@ -1,0 +1,63 @@
+"""Synthetic support sentences with an explicit train and test split.
+
+Test sentences use wording that is not copied from the training list.
+They are still built for this lab, not taken from a real desk.
+"""
+
+TRAIN = [
+    ("I cannot log in because the password is rejected.", "access"),
+    ("My account is locked after several failed sign-in attempts.", "access"),
+    ("The reset email for my password never arrives.", "access"),
+    ("SSO lets me into email but this login returns unauthorized.", "access"),
+    ("The MFA code still goes to the phone I no longer have.", "access"),
+    ("The invite link is expired, so the new hire cannot join.", "access"),
+    ("I forgot the password and the reset page shows an error.", "access"),
+    ("Two-factor prompts me and then the login fails again.", "access"),
+    ("You charged me twice on the same invoice.", "billing"),
+    ("I need a receipt for the payment taken last month.", "billing"),
+    ("Please refund me. I cancelled the same day I was billed.", "billing"),
+    ("The invoice name is wrong and should be the legal entity.", "billing"),
+    ("My card failed and the workspace is now past due.", "billing"),
+    ("I am on the free plan but the invoice shows a charge.", "billing"),
+    ("The billing page will not show last quarter's payment.", "billing"),
+    ("Can you send the invoice PDF to our accounts mailbox?", "billing"),
+    ("The dashboard will not load and I only see a 502.", "outage"),
+    ("API calls started timing out about twenty minutes ago.", "outage"),
+    ("The export stays on pending and never finishes.", "outage"),
+    ("The whole office sees a blank page, but a hotspot works.", "outage"),
+    ("Webhooks stopped and the last delivery returns 500.", "outage"),
+    ("Search returns no results for a customer I can open by id.", "outage"),
+    ("The home page spins and then shows a gateway error.", "outage"),
+    ("Status says operational, but every report times out.", "outage"),
+    ("How do I invite a teammate as a viewer?", "how_to"),
+    ("Where do I download last quarter's usage report?", "how_to"),
+    ("How do I add a second admin to the workspace?", "how_to"),
+    ("How do I turn off the weekly email?", "how_to"),
+    ("How do I connect the app to Slack?", "how_to"),
+    ("How do I export my contacts to a CSV?", "how_to"),
+    ("Where do I change a member from viewer to admin?", "how_to"),
+    ("How do I stop the daily summary email?", "how_to"),
+]
+
+TEST = [
+    ("Password reset says the account is locked.", "access"),
+    ("Unauthorized appears right after I approve the MFA prompt.", "access"),
+    ("The sign-in page rejects the password I just set.", "access"),
+    ("A colleague's invite expired before she opened it.", "access"),
+    ("The March invoice was charged a second time.", "billing"),
+    ("I cancelled today and still want that payment refunded.", "billing"),
+    ("Our card was declined and billing now says past due.", "billing"),
+    ("Please put the company legal name on the next invoice.", "billing"),
+    ("Customers see a 502 when they open the dashboard.", "outage"),
+    ("The CSV export has stayed on pending for an hour.", "outage"),
+    ("Webhook deliveries are failing with a 500 from our side.", "outage"),
+    ("Search finds nothing, yet the customer record opens by id.", "outage"),
+    ("How do I invite someone who should only view reports?", "how_to"),
+    ("Where do I download the usage numbers for last quarter?", "how_to"),
+    ("How do I add one more admin without removing myself?", "how_to"),
+    ("How do I turn the weekly email off for my user?", "how_to"),
+    ("I am shut out of the workspace after too many bad tries.", "access"),
+    ("Take the duplicate fee off the March bill.", "billing"),
+    ("The app is unavailable for our whole team this morning.", "outage"),
+    ("Show me the steps to give a person read-only access.", "how_to"),
+]
