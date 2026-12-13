@@ -1,5 +1,7 @@
 # Ticket Language Lab
 
+Live: https://ticket-language-lab.vercel.app
+
 A small text classifier for support intents: access, billing, outage, and how-to.
 
 The training sentences and the test sentences are written out in `lab/corpus.py`. Cleaning, the majority-class baseline, and a TF-IDF logistic regression live in `lab/train.py`. The vectorizer is fit on the training text only.
