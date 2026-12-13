@@ -166,13 +166,17 @@ export default function App() {
               ))}
             </tbody>
           </table>
-          <div className="chips">
-            {shown.map((row) => (
-              <button key={row.text} type="button" onClick={() => setText(row.text)}>
-                {pretty(row.expected)} → {pretty(row.predicted)} · {row.text}
-              </button>
-            ))}
-          </div>
+          {cell ? (
+            <div className="chips">
+              {shown.length === 0 ? <p className="muted">No test sentence landed in this cell.</p> : shown.map((row) => (
+                <button key={row.text} type="button" onClick={() => setText(row.text)}>
+                  {pretty(row.expected)} → {pretty(row.predicted)} · {row.text}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <p className="muted">Click a cell to see the sentences in it.</p>
+          )}
           {fineTune && (
             <>
               <h2>Fine-tune misses</h2>
