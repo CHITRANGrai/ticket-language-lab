@@ -59,10 +59,41 @@ def main() -> None:
         order = model.coef_[index].argsort()[::-1][:6]
         top_terms[label] = [terms[i] for i in order]
 
-    misses = []
-    for text, truth, pred in zip((raw for raw, _ in TEST), test_y, model_pred):
-        if truth != pred:
-            misses.append({"text": text, "expected": truth, "predicted": pred})
+    examples = [
+        {"text": text, "expected": truth, "predicted": pred}
+        for text, truth, pred in zip((raw for raw, _ in TEST), test_y, model_pred)
+    ]
+    misses = [row for row in examples if row["expected"] != row["predicted"]]
+
+    analyze = vectorizer.build_analyzer()
+    vocab = vectorizer.vocabulary_
+    idf = vectorizer.idf_
+    classes = model.classes_.tolist()
+
+    def replay(text: str) -> str:
+        counts: dict[int, float] = {}
+        for gram in analyze(clean(text)):
+            index = vocab.get(gram)
+            if index is None:
+                continue
+            counts[index] = counts.get(index, 0) + float(idf[index])
+        if not counts:
+            return classes[int(model.intercept_.argmax())]
+        norm = sum(value * value for value in counts.values()) ** 0.5
+        best_label = classes[0]
+        best_score = float("-inf")
+        for row, label in enumerate(classes):
+            total = float(model.intercept_[row])
+            for index, value in counts.items():
+                total += float(model.coef_[row][index]) * (value / norm)
+            if total > best_score:
+                best_score = total
+                best_label = label
+        return best_label
+
+    replay_misses = [row["text"] for row in examples if replay(row["text"]) != row["predicted"]]
+    if replay_misses:
+        raise SystemExit(f"browser scorer mismatch: {replay_misses[:3]}")
 
     matrix = confusion_matrix(test_y, model_pred, labels=LABELS).tolist()
     result = {
@@ -75,6 +106,14 @@ def main() -> None:
         "confusion": matrix,
         "top_terms": top_terms,
         "misses": misses,
+        "examples": examples,
+        "scorer": {
+            "classes": classes,
+            "idf": [round(float(value), 6) for value in idf],
+            "intercept": [round(float(value), 6) for value in model.intercept_],
+            "coef": [[round(float(value), 6) for value in row] for row in model.coef_],
+            "vocabulary": vocab,
+        },
         "cleaning": "Lower case, drop punctuation, collapse spaces. The vectorizer is fit on the train split only.",
     }
     out = Path(__file__).resolve().parents[1] / "public" / "results.json"
