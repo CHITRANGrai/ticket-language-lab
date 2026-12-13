@@ -1,0 +1,36 @@
+{
+  "name": "Fine-tuned prajjwal1/bert-tiny",
+  "epochs": 25,
+  "train_loss": 0.4017,
+  "accuracy": 0.75,
+  "precision": 0.767,
+  "recall": 0.75,
+  "f1": 0.758,
+  "misses": [
+    {
+      "text": "A colleague's invite expired before she opened it.",
+      "expected": "access",
+      "predicted": "billing"
+    },
+    {
+      "text": "I am shut out of the workspace after too many bad tries.",
+      "expected": "access",
+      "predicted": "outage"
+    },
+    {
+      "text": "Take the duplicate fee off the March bill.",
+      "expected": "billing",
+      "predicted": "access"
+    },
+    {
+      "text": "The app is unavailable for our whole team this morning.",
+      "expected": "outage",
+      "predicted": "billing"
+    },
+    {
+      "text": "Show me the steps to give a person read-only access.",
+      "expected": "how_to",
+      "predicted": "access"
+    }
+  ]
+}

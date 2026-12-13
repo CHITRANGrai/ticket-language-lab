@@ -7,4 +7,6 @@
 5. The test set is scored with accuracy, macro precision, macro recall, and macro F1. The confusion matrix and the misses are kept.
 6. Top terms are the highest positive coefficients per intent. They are clues, not causes.
 
-Do not quote the test score as production accuracy. The wording is small and synthetic. A real desk would need later tickets, a time-based split, and a check that the same phrase is not doing all of the work.
+7. `lab/finetune.py` loads `prajjwal1/bert-tiny` from Hugging Face and trains a new classification head for 25 epochs on the training sentences only. On this run the fine-tuned model reached 0.75 accuracy and 0.76 macro F1, under the logistic regression. The new head started from random weights. The encoder started from the pretrained checkpoint.
+
+Do not quote either test score as production accuracy. The wording is small and synthetic. A real desk would need later tickets, a time-based split, and a check that the same phrase is not doing all of the work.
